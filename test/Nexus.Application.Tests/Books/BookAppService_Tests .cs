@@ -37,6 +37,16 @@ public abstract class BookAppService_Tests<TStartupModule> : NexusApplicationTes
     }
 
     [Fact]
+    public async Task Should_Get_Author_Lookup()
+    {
+        //Act
+        var result = await _bookAppService.GetAuthorLookupAsync();
+
+        //Assert
+        result.Items.ShouldContain(a => a.Name == "George Orwell");
+    }
+
+    [Fact]
     public async Task Should_Create_A_Valid_Book()
     {
         //Arrange

@@ -1,11 +1,11 @@
 {
-  "id": "3f2d632a-cdbe-47a7-bd33-f21067f3862a",
-  "creationTime": "11/13/2026 06:00:21 +00:00",
+  "id": "5451525b-f677-40ee-bfe0-02c7f1b942eb",
+  "creationTime": "11/28/2026 01:16:53 +00:00",
   "template": "app",
   "versions": {
-    "AbpFramework": "10.7.0",
-    "AbpStudio": "3.1.6",
-    "TargetDotnetFramework": "net10.0"
+    "AbpFramework": "11.0.0",
+    "AbpStudio": "4.0.0",
+    "TargetDotnetFramework": "net11.0"
   },
   "modules": {
     "Nexus": {
@@ -25,16 +25,15 @@
   },
   "creatingStudioConfiguration": {
     "template": "app",
-    "createdAbpStudioVersion": "3.1.6",
+    "createdAbpStudioVersion": "4.0.0",
     "creationTool": "ABP Studio CLI",
     "tiered": "false",
     "runInstallLibs": "",
     "useLocalReferences": "false",
-    "multiTenancy": "false",
+    "multiTenancy": "true",
     "includeTests": "true",
     "kubernetesConfiguration": "false",
-    "uiFramework": "blazor-webapp",
-    "blazorUiLibrary": "mudblazor",
+    "uiFramework": "mvc",
     "mobileFramework": "none",
     "distributedEventBus": "none",
     "databaseProvider": "ef",
@@ -47,10 +46,10 @@
     "themeMenuPlacement": "",
     "mobileFramework": "none",
     "publicWebsite": "false",
-    "socialLogin": "false",
+    "socialLogin": "true",
     "sampleCrudPage": "true",
     "selectedLanguages": ["English", "Arabic", "Chinese (Simplified)", "Chinese (Traditional)", "Czech", "English (UK)", "Finnish", "French", "German (Germany)", "Hindi ", "Hungarian", "Icelandic", "Italian", "Korean", "Portuguese (Brazil)", "Romanian (Romania)", "Russian", "Slovak", "Spanish", "Swedish", "Turkish", ],
     "defaultLanguage": "English",
-    "createCommand": "abp new Nexus -t app --ui-framework blazor-webapp --blazor-ui-library mudblazor --database-provider ef --database-management-system sqlserver --theme basic --skip-migration  --skip-migrator  --without-cms-kit --sample-crud-page --dont-run-install-libs --dont-run-bundling --no-multi-tenancy --no-social-logins -no-file-management -no-text-template-management"
+    "createCommand": "abp new Nexus -t app --ui-framework mvc --database-provider ef --database-management-system sqlserver --theme basic --skip-migration  --skip-migrator  --without-cms-kit --sample-crud-page --dont-run-install-libs --dont-run-bundling -no-file-management -no-text-template-management"
   }
 }

@@ -11,6 +11,7 @@ using Volo.Abp.DependencyInjection;
 using Volo.Abp.Identity;
 using Volo.Abp.MultiTenancy;
 using Nexus.MultiTenancy;
+using Volo.Abp.TenantManagement;
 
 namespace Nexus.Data;
 
@@ -20,14 +21,17 @@ public class NexusDbMigrationService : ITransientDependency
 
     private readonly IDataSeeder _dataSeeder;
     private readonly IEnumerable<INexusDbSchemaMigrator> _dbSchemaMigrators;
+    private readonly ITenantRepository _tenantRepository;
     private readonly ICurrentTenant _currentTenant;
 
     public NexusDbMigrationService(
         IDataSeeder dataSeeder,
+        ITenantRepository tenantRepository,
         ICurrentTenant currentTenant,
         IEnumerable<INexusDbSchemaMigrator> dbSchemaMigrators)
     {
         _dataSeeder = dataSeeder;
+        _tenantRepository = tenantRepository;
         _currentTenant = currentTenant;
         _dbSchemaMigrators = dbSchemaMigrators;
 
@@ -50,20 +54,57 @@ public class NexusDbMigrationService : ITransientDependency
 
         Logger.LogInformation($"Successfully completed host database migrations.");
 
+        if (MultiTenancyConsts.IsEnabled)
+        {
+            
+            var tenants = await _tenantRepository.GetListAsync(includeDetails: true);
+
+            var migratedDatabaseSchemas = new HashSet<string>();
+            foreach (var tenant in tenants)
+            {
+                using (_currentTenant.Change(tenant.Id))
+                {
+                    if (tenant.ConnectionStrings.Any())
+                    {
+                        var tenantConnectionStrings = tenant.ConnectionStrings
+                            .Select(x => x.Value)
+                            .ToList();
+
+                        if (!migratedDatabaseSchemas.IsSupersetOf(tenantConnectionStrings))
+                        {
+                            await MigrateDatabaseSchemaAsync(tenant);
+
+                            migratedDatabaseSchemas.AddIfNotContains(tenantConnectionStrings);
+                        }
+                    }
+
+                    await SeedDataAsync(tenant);
+                }
+
+                Logger.LogInformation($"Successfully completed {tenant.Name} tenant database migrations.");
+            }
+
+            Logger.LogInformation("Successfully completed all database migrations.");
+        }
         Logger.LogInformation("You can safely end this process...");
     }
 
-    private async Task MigrateDatabaseSchemaAsync()
+    private async Task MigrateDatabaseSchemaAsync(Tenant? tenant = null)
     {
+        Logger.LogInformation(
+            $"Migrating schema for {(tenant == null ? "host" : tenant.Name + " tenant")} database...");
+        
         foreach (var migrator in _dbSchemaMigrators)
         {
             await migrator.MigrateAsync();
         }
     }
 
-    private async Task SeedDataAsync()
+    private async Task SeedDataAsync(Tenant? tenant = null)
     {
-        await _dataSeeder.SeedAsync(new DataSeedContext()
+        Logger.LogInformation($"Executing {(tenant == null ? "host" : tenant.Name + " tenant")} database seed...");
+        
+        await _dataSeeder.SeedAsync(new DataSeedContext(tenant?.Id)
             .WithProperty(IdentityDataSeedContributor.AdminEmailPropertyName,
                 NexusConsts.AdminEmailDefaultValue)
             .WithProperty(IdentityDataSeedContributor.AdminPasswordPropertyName,

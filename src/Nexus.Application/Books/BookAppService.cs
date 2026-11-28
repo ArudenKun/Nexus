@@ -64,6 +64,18 @@ public class BookAppService : ApplicationService, IBookAppService
         );
     }
 
+    public async Task<ListResultDto<AuthorLookupDto>> GetAuthorLookupAsync()
+    {
+        var authors = await _authorRepository.GetListAsync();
+
+        return new ListResultDto<AuthorLookupDto>(
+            authors
+                .OrderBy(author => author.Name)
+                .Select(author => new AuthorLookupDto { Id = author.Id, Name = author.Name })
+                .ToList()
+        );
+    }
+
     [Authorize(NexusPermissions.Books.Create)]
     public async Task<BookDto> CreateAsync(CreateUpdateBookDto input)
     {

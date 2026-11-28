@@ -17,4 +17,6 @@ public interface IBookAppService :
     Task<IRemoteStreamContent> GetListAsExcelFileAsync(BookExcelDownloadDto input);
 
     Task<DownloadTokenResultDto> GetDownloadTokenAsync();
+
+    Task<ListResultDto<AuthorLookupDto>> GetAuthorLookupAsync();
 }

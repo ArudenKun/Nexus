@@ -6,13 +6,14 @@ This is a layered startup solution based on [Domain Driven Design (DDD)](https:/
 
 ### Pre-requirements
 
-* [.NET10.0+ SDK](https://dotnet.microsoft.com/download/dotnet)
+* [.NET11.0+ SDK](https://dotnet.microsoft.com/download/dotnet)
 * [Node v18 or 20](https://nodejs.org/en)
 
 ### Configurations
 
 The solution comes with a default configuration that works out of the box. However, you may consider to change the following configuration before running your solution:
 
+* Check the `ConnectionStrings` in `appsettings.json` files under the `Nexus.Web` and `Nexus.DbMigrator` projects and change it if you need.
 
 ### Before running the application
 
@@ -26,10 +27,10 @@ In the production environment, you need to use a production signing certificate.
 To generate a signing certificate, you can use the following command:
 
 ```bash
-dotnet dev-certs https -v -ep openiddict.pfx -p baa53e5b-cc0a-4e37-a7f3-f028bcc695c8
+dotnet dev-certs https -v -ep openiddict.pfx -p 4f1b5b91-8202-4f9e-9599-b708d14fd0bb
 ```
 
-> `baa53e5b-cc0a-4e37-a7f3-f028bcc695c8` is the password of the certificate, you can change it to any password you want.
+> `4f1b5b91-8202-4f9e-9599-b708d14fd0bb` is the password of the certificate, you can change it to any password you want.
 
 It is recommended to use **two** RSA certificates, distinct from the certificate(s) used for HTTPS: one for encryption, one for signing.
 
@@ -41,8 +42,8 @@ For more information, please refer to: [OpenIddict Certificate Configuration](ht
 
 This is a layered monolith application that consists of the following applications:
 
-* `Nexus.Blazor`: ASP.NET Core Blazor Web App application that supports server-side prerendering and optional client-side interactivity running on WebAssembly.
 * `Nexus.DbMigrator`: A console application which applies the migrations and also seeds the initial data. It is useful on development as well as on production environment.
+* `Nexus.Web`: ASP.NET Core MVC / Razor Pages application that is the essential web application of the solution.
 
 #### Test Projects
 

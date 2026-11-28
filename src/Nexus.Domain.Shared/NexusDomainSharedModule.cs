@@ -12,6 +12,7 @@ using Volo.Abp.SettingManagement;
 using Volo.Abp.VirtualFileSystem;
 using Volo.Abp.OpenIddict;
 using Volo.Abp.BlobStoring.Database;
+using Volo.Abp.TenantManagement;
 
 namespace Nexus;
 
@@ -23,6 +24,7 @@ namespace Nexus;
     typeof(AbpSettingManagementDomainSharedModule),
     typeof(AbpIdentityDomainSharedModule),
     typeof(AbpOpenIddictDomainSharedModule),
+    typeof(AbpTenantManagementDomainSharedModule),
     typeof(BlobStoringDatabaseDomainSharedModule)
     )]
 public class NexusDomainSharedModule : AbpModule

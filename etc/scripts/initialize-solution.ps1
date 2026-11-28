@@ -51,8 +51,8 @@ $jobs += Start-Job -Name "DbMigrator" -ScriptBlock {
 Write-StudioStep "Creating development certificate"
 $jobs += Start-Job -Name "DevCert" -ScriptBlock {
     $ErrorActionPreference = "Stop"
-    Set-Location (Join-Path $using:scriptRoot "../../src/Nexus.Blazor")
-    dotnet dev-certs https -v -ep openiddict.pfx -p baa53e5b-cc0a-4e37-a7f3-f028bcc695c8
+    Set-Location (Join-Path $using:scriptRoot "../../src/Nexus.Web")
+    dotnet dev-certs https -v -ep openiddict.pfx -p 4f1b5b91-8202-4f9e-9599-b708d14fd0bb
 
     if ($LASTEXITCODE -ne 0) {
         throw "dotnet dev-certs exited with code $LASTEXITCODE"

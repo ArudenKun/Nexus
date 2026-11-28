@@ -26,8 +26,7 @@ MyProject/
 │   ├── Nexus.EntityFrameworkCore/  # EF Core DbContext, repository implementations
 │   ├── Nexus.HttpApi/              # REST API controllers (optional)
 │   ├── Nexus.HttpApi.Client/       # Client proxies for remote calls
-│   ├── Nexus.Blazor/        # Blazor WebApp (Server + WebAssembly)
-│   ├── Nexus.Blazor.Client/ # Blazor WebAssembly client
+│   ├── Nexus.Web/                  # MVC/Razor Pages UI
 │   └── Nexus.DbMigrator/           # Database migration console app
 └── test/
     ├── Nexus.Domain.Tests/
@@ -45,7 +44,7 @@ MyProject/
 | **Application** | Use case orchestration, mapping | Domain, Application.Contracts |
 | **EntityFrameworkCore** | DbContext, repository implementations, migrations | Domain |
 | **HttpApi** | REST controllers (if not using Auto API) | Application.Contracts |
-| **Blazor** | Blazor UI components, pages | Application.Contracts |
+| **Web** | MVC/Razor Pages UI components | Application.Contracts |
 | **DbMigrator** | Database migration + seeding console app | EntityFrameworkCore |
 
 ## Key Differences from Other Templates

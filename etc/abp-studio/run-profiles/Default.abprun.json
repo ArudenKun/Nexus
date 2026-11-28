@@ -1,15 +1,16 @@
 {
   "applications": {
-    "Nexus.Blazor": {
+    "Nexus.Web": {
       "type": "dotnet-project",
-      "launchUrl": "https://localhost:44371",
-      "path": "../../../src/Nexus.Blazor/Nexus.Blazor.csproj",
-      "healthCheckEndpoint": "/",
-      "kubernetesService": ".*-blazorwebapp$",
+      "launchUrl": "https://localhost:44384",
+      "path": "../../../src/Nexus.Web/Nexus.Web.csproj",
+      "kubernetesService": ".*-web$",
+      "healthCheckEndpoint": "/health-status",
+      "healthUiEndpoint": "/health-ui",
       "execution": {
         "order": 2
       }
-}
+    }
   },
   "containers": {
     "serviceName": "Nexus-Containers",

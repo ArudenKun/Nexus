@@ -68,6 +68,8 @@ public class OpenIddictDataSeedContributor
 
         var configurationSection = Configuration.GetSection("OpenIddict:Applications");
 
+        // Desktop Client
+
         var desktopClientId = configurationSection["Nexus_Desktop:ClientId"];
         if (!desktopClientId.IsNullOrWhiteSpace())
         {
@@ -83,7 +85,7 @@ public class OpenIddictDataSeedContributor
                 name: desktopClientId,
                 type: OpenIddictConstants.ClientTypes.Public,
                 consentType: OpenIddictConstants.ConsentTypes.Implicit,
-                displayName: "Nexus Desktop Application",
+                displayName: "Desktop Application",
                 secret: null,
                 grantTypes:
                 [
@@ -102,7 +104,8 @@ public class OpenIddictDataSeedContributor
         var appClientId = configurationSection["Nexus_App:ClientId"];
         if (!appClientId.IsNullOrWhiteSpace())
         {
-            var appClientRootUrl = configurationSection["Nexus_App:RootUrl"]?.TrimEnd('/');
+            var appClientRootUrl = configurationSection["Nexus_App:RootUrl"]?.TrimEnd('/')
+                ?? string.Empty;
             await CreateOrUpdateApplicationAsync(
                 applicationType: OpenIddictConstants.ApplicationTypes.Web,
                 name: appClientId!,
@@ -110,18 +113,18 @@ public class OpenIddictDataSeedContributor
                 consentType: OpenIddictConstants.ConsentTypes.Implicit,
                 displayName: "Console Test / Angular Application",
                 secret: null,
-                grantTypes:
-                [
+                grantTypes: new List<string>
+                {
                     OpenIddictConstants.GrantTypes.AuthorizationCode,
                     OpenIddictConstants.GrantTypes.Password,
                     OpenIddictConstants.GrantTypes.ClientCredentials,
                     OpenIddictConstants.GrantTypes.RefreshToken,
                     "LinkLogin",
                     "Impersonation",
-                ],
+                },
                 scopes: commonScopes,
-                redirectUris: [appClientRootUrl],
-                postLogoutRedirectUris: [appClientRootUrl],
+                redirectUris: new List<string> { appClientRootUrl },
+                postLogoutRedirectUris: new List<string> { appClientRootUrl },
                 clientUri: appClientRootUrl,
                 logoUri: "/images/clients/angular.svg"
             );
@@ -140,9 +143,9 @@ public class OpenIddictDataSeedContributor
                 consentType: OpenIddictConstants.ConsentTypes.Implicit,
                 displayName: "Swagger Application",
                 secret: null,
-                grantTypes: [OpenIddictConstants.GrantTypes.AuthorizationCode],
+                grantTypes: new List<string> { OpenIddictConstants.GrantTypes.AuthorizationCode },
                 scopes: commonScopes,
-                redirectUris: [$"{swaggerRootUrl}/swagger/oauth2-redirect.html"],
+                redirectUris: new List<string> { $"{swaggerRootUrl}/swagger/oauth2-redirect.html" },
                 clientUri: swaggerRootUrl.EnsureEndsWith('/') + "swagger",
                 logoUri: "/images/clients/swagger.svg"
             );

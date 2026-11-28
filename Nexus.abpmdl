@@ -2,44 +2,49 @@
   "template": "app",
   "imports": {
     "Volo.Abp.BasicTheme": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     },
     "Volo.Abp.Account": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     },
     "Volo.Abp.OpenIddict": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     },
     "Volo.Abp.Identity": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
+    },
+    "Volo.Abp.TenantManagement": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     },
     "Volo.Abp.SettingManagement": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     },
     "Volo.Abp.PermissionManagement": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     },
     "Volo.Abp.FeatureManagement": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     },
     "Volo.Abp.BlobStoring.Database": {
-      "version": "10.7.0",
+      "version": "11.0.0",
       "isInstalled": true,
-      "creationTime": "11/13/2026 06:00:21 +00:00"
+      "creationTime": "11/28/2026 01:16:53 +00:00"
     }
   },
   "folders": {
@@ -73,6 +78,14 @@
       "path": "src/Nexus.HttpApi.Client/Nexus.HttpApi.Client.abppkg",
       "folder": "src"
     },
+    "Nexus.Web": {
+      "path": "src/Nexus.Web/Nexus.Web.abppkg",
+      "folder": "src"
+    },
+    "Nexus.Web.Tests": {
+      "path": "test/Nexus.Web.Tests/Nexus.Web.Tests.abppkg",
+      "folder": "test"
+    },
     "Nexus.EntityFrameworkCore.Tests": {
       "path": "test/Nexus.EntityFrameworkCore.Tests/Nexus.EntityFrameworkCore.Tests.abppkg",
       "folder": "test"
@@ -95,14 +108,6 @@
     },
     "Nexus.DbMigrator": {
       "path": "src/Nexus.DbMigrator/Nexus.DbMigrator.abppkg",
-      "folder": "src"
-    },
-    "Nexus.Blazor": {
-      "path": "src/Nexus.Blazor/Nexus.Blazor.abppkg",
-      "folder": "src"
-    },
-    "Nexus.Blazor.Client": {
-      "path": "src/Nexus.Blazor.Client/Nexus.Blazor.Client.abppkg",
       "folder": "src"
     },
     "Nexus.Domain": {
