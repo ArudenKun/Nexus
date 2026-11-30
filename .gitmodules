@@ -1,0 +1,4 @@
+[submodule "deps/AsyncNavigation"]
+	path = deps/AsyncNavigation
+	url = https://github.com/ArudenKun/AsyncNavigation
+	branch = main

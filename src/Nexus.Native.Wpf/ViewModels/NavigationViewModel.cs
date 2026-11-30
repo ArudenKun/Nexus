@@ -1,24 +1,61 @@
-﻿using LiteObservableRegions;
-using LiteObservableRegions.Abstractions;
+﻿using AsyncNavigation;
+using AsyncNavigation.Abstractions;
+using AsyncNavigation.Core;
+using AutoInterfaceAttributes;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Nexus.ViewModels;
 
-public abstract class NavigationViewModel
-    : ViewModel,
-        INavigationAware,
-        Wpf.Ui.Abstractions.Controls.INavigationAware
+[AutoInterface(Inheritance = [typeof(IViewModel), typeof(INavigationAware)])]
+public abstract class NavigationViewModel : ViewModel, INavigationViewModel
 {
-    public virtual void OnNavigatedFrom(NavigationContext context) { }
+    protected IRegionManager RegionManager =>
+        LazyServiceProvider.GetRequiredService<IRegionManager>();
 
-    public virtual void OnNavigatedTo(NavigationContext context) { }
+    #region NavigationAware
 
-    public Task OnNavigatedToAsync()
+    /// <inheritdoc/>
+    /// <remarks>Called only the first time a view is created and shown. Default implementation does nothing.</remarks>
+    public virtual Task InitializeAsync(NavigationContext context) => Task.CompletedTask;
+
+    /// <inheritdoc/>
+    /// <remarks>Called every time the view becomes the active view. Default implementation does nothing.</remarks>
+    public virtual Task OnNavigatedToAsync(NavigationContext context) => Task.CompletedTask;
+
+    /// <inheritdoc/>
+    /// <remarks>Called when navigating away from this view. Default implementation does nothing.</remarks>
+    public virtual Task OnNavigatedFromAsync(NavigationContext context) => Task.CompletedTask;
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// Controls whether a cached view instance can be reused for the incoming navigation request.
+    /// Default returns <see langword="true"/>, meaning the cached instance is always reused.
+    /// Override and return <see langword="false"/> to force creation of a new instance.
+    /// </remarks>
+    public virtual Task<bool> IsNavigationTargetAsync(NavigationContext context) =>
+        Task.FromResult(true);
+
+    /// <inheritdoc/>
+    /// <remarks>Called when the view is being removed from the region cache. Default implementation does nothing.</remarks>
+    public virtual Task OnUnloadAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// Raise this event to request that the framework proactively removes this view from the region.
+    /// Use <see cref="RequestUnloadAsync"/> as a convenient helper to raise it.
+    /// </remarks>
+    public event AsyncEventHandler<AsyncEventArgs>? AsyncRequestUnloadEvent;
+
+    /// <summary>
+    /// Raises <see cref="AsyncRequestUnloadEvent"/> to request that the framework remove this view.
+    /// </summary>
+    protected Task RequestUnloadAsync(CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        var handler = AsyncRequestUnloadEvent;
+        return handler is not null
+            ? handler(this, new AsyncEventArgs(cancellationToken))
+            : Task.CompletedTask;
     }
 
-    public Task OnNavigatedFromAsync()
-    {
-        throw new NotImplementedException();
-    }
+    #endregion
 }

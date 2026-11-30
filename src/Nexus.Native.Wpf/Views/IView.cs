@@ -1,8 +1,8 @@
-﻿namespace Nexus.Views;
+﻿using AsyncNavigation.Abstractions;
+using Nexus.ViewModels;
+using Volo.Abp.DependencyInjection;
 
-public interface IView
-{
-    object? DataContext { get; set; }
-}
+namespace Nexus.Views;
 
-public interface IView<out TViewModel> : IView { }
+public interface IView<out TViewModel> : IView, ITransientDependency
+    where TViewModel : class, IViewModel { }

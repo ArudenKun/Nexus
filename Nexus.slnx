@@ -1,4 +1,9 @@
 <Solution>
+    <Folder Name="/deps/" />
+    <Folder Name="/deps/AsyncNavigation/">
+        <Project Path="deps/AsyncNavigation/src/AsyncNavigation.Wpf/AsyncNavigation.Wpf.csproj" />
+        <Project Path="deps/AsyncNavigation/src/AsyncNavigation/AsyncNavigation.csproj" />
+    </Folder>
     <Folder Name="/src/">
         <Project Path="src/Nexus.Domain/Nexus.Domain.csproj" />
         <Project Path="src/Nexus.Application/Nexus.Application.csproj" />

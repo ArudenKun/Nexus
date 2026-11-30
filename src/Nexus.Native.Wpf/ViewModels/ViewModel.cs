@@ -1,10 +1,17 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Collections;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using AsyncAwaitBestPractices;
+using AutoInterfaceAttributes;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Configuration.Writable;
+using DisposableGenerator;
+using Humanizer;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Nexus.Options;
+using R3;
+using R3.ObservableEvents;
 using Volo.Abp;
 using Volo.Abp.Data;
 using Volo.Abp.DependencyInjection;
@@ -13,6 +20,7 @@ using Volo.Abp.EventBus.Local;
 using Volo.Abp.Guids;
 using Volo.Abp.Timing;
 using Volo.Abp.Uow;
+using Wpf.Ui.Violeta.Controls;
 
 namespace Nexus.ViewModels;
 
@@ -28,8 +36,17 @@ public enum BusyMode
     Concurrent,
 }
 
+[AutoInterface(
+    Inheritance = [
+        typeof(IDisposable),
+        typeof(INotifyPropertyChanged),
+        typeof(INotifyPropertyChanging),
+    ]
+)]
+[GenerateDisposable]
 public abstract partial class ViewModel
     : ObservableObject,
+        IViewModel,
         IUnitOfWorkEnabled,
         IHasExtraProperties,
         ITransientDependency
@@ -38,7 +55,12 @@ public abstract partial class ViewModel
     {
         ExtraProperties = new ExtraPropertyDictionary();
         this.SetDefaultsForExtraProperties();
+
+        // RegisterDisposable(this.Events().PropertyChanged.Subscribe(args => ValidateProperty(args)));
     }
+
+    #region  Properties
+
 
     public required ITransientCachedServiceProvider LazyServiceProvider { protected get; init; }
 
@@ -69,7 +91,11 @@ public abstract partial class ViewModel
     protected IWritableOptions<ApplicationOptions> ApplicationOptions =>
         LazyServiceProvider.GetRequiredService<IWritableOptions<ApplicationOptions>>();
 
+    protected ApplicationOptions CurrentApplicationOptions => ApplicationOptions.CurrentValue;
+
     public ExtraPropertyDictionary ExtraProperties { get; }
+
+    #endregion
 
     #region Busy
 
@@ -239,7 +265,7 @@ public abstract partial class ViewModel
         }
     }
 
-    public virtual void CancelBusy()
+    protected virtual void CancelBusy()
     {
         BusyGeneration? generationToCancel;
 
@@ -325,7 +351,7 @@ public abstract partial class ViewModel
                 ? ex.Message
                 : "An unexpected error occurred. Please try again.";
 
-            // ToastService.ShowError("Error", message);
+            Toast.Error(message, time: (int)3.Seconds().TotalSeconds);
         }
 
         return shouldCatch;
